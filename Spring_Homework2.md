@@ -18,11 +18,13 @@
 1.3 수강 신청 기능 :2018 학년도 1학기 수강 신청을 할 수 있다.
 
 1.4 수강 신청 조회 기능 : 수강 신청 내역을 확인 할 수 있다.
+
 ***
 ## 2. 프로그램 구현 및 동작 순서에 따라서 실행되는 코드설명  
 **2.1 홈페이지에 접속**
 
 Tomcat에 의해 서버가 작동하면 맨처음 "home.jsp" 파일이 실행되어 처음 화면이 나타난다.
+
 각 목록별로 ${pageContext.request.contextPath}/url"로 지정해 놓았다.
 
 - 학기별 이수 학점조회 : ${pageContext.request.contextPath}/semesterSearch
@@ -34,17 +36,28 @@ Tomcat에 의해 서버가 작동하면 맨처음 "home.jsp" 파일이 실행되
 - 수강 신청 조회 메뉴 : ${pageContext.request.contextPath}/enrollmentSearch
 
 ![](https://github.com/BBoyun/homework2/blob/master/images/1.PNG)
+
 ***
 **2.2 웹페이지 인증 여부 체크**
+
 웹페이지에서 4가지 항목 모두 인증 여부를 묻는다.
+
 예를 들어, 첫번째 항목인 "학기별 이수 학점 조회"를 누르면 아래와 같은 로그인 창이 나타난다.
+
 ![](https://github.com/BBoyun/homework2/blob/master/images/2.PNG)
+
 잘못된 아이디와 패스워드를 입력하였을 경우 아래와 같은 창이 나타난다.
+
 ![](https://github.com/BBoyun/homework2/blob/master/images/3.PNG)
+
 서버에 인증된 아이디와 패스워드를 입력한다.
+
 ![](https://github.com/BBoyun/homework2/blob/master/images/4.PNG)
+
 인증이 완료되면 다시 초기화면으로 돌아가고, 하단에 logout 버튼이 생긴다.
+
 ![](https://github.com/BBoyun/homework2/blob/master/images/5.PNG)
+
 logout 버튼에 마우스를 갖다 대면 초록색으로 변한다.
 ![](https://github.com/BBoyun/homework2/blob/master/images/6.PNG)
 
@@ -54,17 +67,23 @@ home.jsp에서 Controller의 @RequestMapping("/semesterSearch") 부분을 찾아
 
 ![](https://github.com/BBoyun/homework2/blob/master/images/19.PNG)
 
-이 메소드에서는 courseService 객체에 getCurrent()를 불러서 courses 라는 Course 타입의 리스트에 저장하고,  
+이 메소드에서는 courseService 객체에 getCurrent()를 불러서 courses 라는 Course 타입의 리스트에 저장하고,
+  
 semesterSearch.jsp 파일에 courses 라는 이름과 courses 리스트를 model에 담아서 보내준다.
 
 ![](https://github.com/BBoyun/homework2/blob/master/images/20.PNG)
 
 courseService 객체는 CourseService클래스를 인스턴스화 한것이다. 
+
 CourseController에서 CourseService를 이용하고 CourseService에서는 CourseDAO를 이용하여,
+
 DAO에서 sqlStatement를 통해서 DataBase 에 접근하고 가져온 결과 데이터들을 최종적으로는 Controller 가 받아 사용한다.
 
+
 Controller 에서는 semesterSearch.jsp  파일로 이동과 함께 model 객체에 Course 리스트를 담아 같이 보내주고, 
+
 semesterSearch.jsp에서는 학년/학기별로 이수 총학점을 보여준다. 
+
 다음은 semesterSearch.jsp코드의 일부이다.
 
 ![](https://github.com/BBoyun/homework2/blob/master/images/21.PNG)
