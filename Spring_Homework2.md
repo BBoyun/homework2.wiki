@@ -9,7 +9,8 @@
 
 ***
 ## 1.프로그램 설명
-이 프로그램은 종합정보 시스템에서 학점 조회 및 수강신청 기능을 구현한 프로그램으로, 다음 4가지 기능을 수행 할 수 있다.
+이 프로그램은 종합정보 시스템에서 학점 조회 및 수강신청 기능을 구현한 프로그램으로, 
+다음 4가지 기능을 수행 할 수 있다.
 
 1.1 학기별 이수 학점 조회 기능 : 학기별 이수학점 조회와 상세보기를 통해 학기별 세부 이수 과목을 보여준다.
 
@@ -98,44 +99,55 @@ ex) 2017 년도 2학기 링크 클릭
 ![](https://github.com/BBoyun/homework2/blob/master/images/22.PNG)
 
 위의 메소드는 2013 년 1학기 만을 보여주는 메소드로, courseService를 이용하여 getDetail 메소드를 호출하였다.
+
 getDetail 메소드는 년도와 학기를 인자로 받아 courseDao 객체의 getCoursesDetail 메소드를 호출한다.
 
 courseDao 객체의 getCoursesDeatil 메소드도 년도와 학기를 인자로 받아 DB의 년도와 학기 조건문으로 데이터를 가져온다.
+
 다음 코드는 CourseDAO 클래스의 getCoursesDetail 메소드 내용이다.
 
 ![](https://github.com/BBoyun/homework2/blob/master/images/23.PNG)
 
 전달해 줄 타입은 Integer.class 나 String.class처럼 spring에서 지정되어있지 않으므로 CourseMapper 클래스를 만들어준다.
+
 다음은 CourseMapper 클래스이다.
 
 ![](https://github.com/BBoyun/homework2/blob/master/images/24.PNG)
 
 Course 빈 객체에 DB에서 가져온 내용값들을 넣어주고 Course 객체타입으로 리턴해준다.
+
 이 과정을 통해 컨트롤러에서 가져온 데이터는 detailView.jsp 화면에 상세 내역이 나타난다.
+
 아래는 2017년 2학기의 링크를 클릭했을 때 나타나는 모습이다.
+
 ![](https://github.com/BBoyun/homework2/blob/master/images/8.PNG)
 
 **2.3 이수 구분별 학점 조회를 눌렀을 때**
 
 home.jsp에서 Controller의 @RequestMapping("/classificationSearch")부분을 찾아 해당 메소드가 동작한다.
 
-![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image10.PNG)
+![](https://github.com/BBoyun/homework2/blob/master/images/25.PNG)
 
-이 메소드를 보면 sum(총학점)을 선언하고 각 이수 구분 별 학점을 courseService 객체를 통해 가져와 더하는 동작과 grades 라는 HashMap을 만들어 각 이수 구분별로 학점을 더하는 동작이 있다. 그리고 model 객체에 grades를 grades 라는 이름으로 추가 한다음 classificationSearch.jsp에 전달한다.
 
-다음은 courseService 객체의 getGrades 메소드 이다.
+이 메소드를 보면 아래의 동작으로 나뉜다.
+- sum(총학점)을 선언 
+- 각 이수 구분 별 학점을 courseService 객체를 통해 가져와 더하는 동작 
+- credits 라는 HashMap을 만들어 각 이수 구분별로 학점을 더하는 동작 
+동작 수행 후 model 객체에 credits를 credits 라는 이름으로 추가 한다음 classificationSearch.jsp에 전달한다.
 
-![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image11.PNG)
+다음은 courseService 객체의 getCredits 메소드 이다.
 
-courseService 객체는 CourseDAO 클래스에 getGradebyClassification 메소드를 사용하는데  이 메소드를 살펴보면 
+![](https://github.com/BBoyun/homework2/blob/master/images/26.PNG)
 
-![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image12.PNG)
+courseService 객체는 CourseDAO 클래스에 getCreditbyClassification 메소드를 사용한다.  
+이 메소드를 살펴보면 DB에서 아래의 sql 문을 통해 인자로 받은 classification 별로 더해주는 동작을 한다.
 
-데이터 베이스에서 위의 sql 문을 통해 인자로받은 classification (구분)별로 더해주는 동작을 한다.
+![](https://github.com/BBoyun/homework2/blob/master/images/27.PNG)
 
 이러한 과정을 통해 classificationSearch.jsp 에는 최종적으로 다음과 같은 화면이 나타나게 된다.
 
-![](https://github.com/wlstn900/SpringHomework2/blob/master/images/image13.PNG)
+![](https://github.com/BBoyun/homework2/blob/master/images/9.PNG)
+
 
 **2.4 수강 신청하기를 눌렀을 때**
 
