@@ -1,6 +1,8 @@
 ***
+***
                 Spring MVC 프레임워크를 활용한 종합정보 시스템 홈페이지 구현
 
+***
 ***
 # 개요
 1. 프로그램 설명
@@ -164,6 +166,7 @@ courseService 객체는 CourseDAO 클래스에 getCreditbyClassification 메소�
 home.jsp에서 Controller의 @RequestMapping("/enrollment")부분을 찾아 해당 메소드가 동작한다. 
 
 ![](https://github.com/BBoyun/homework2/blob/master/images/28.PNG)
+
 enrollment 메소드에서는 model 에 빈 객체를 생성해 저장하고 enrollment.jsp 에 갈 때 같이 model을 보내준다. 
 
 - 위의 메소드를 통하여 다음과 같은 수강신청 화면이 나타난다.
@@ -187,6 +190,7 @@ enrollment 메소드에서는 model 에 빈 객체를 생성해 저장하고 enr
 courseService객체의 insert메소드를 이용하여 데이터를 데이터베이스에 넣는 것을 볼 수 있다.
 
 ![](https://github.com/BBoyun/homework2/blob/master/images/30.PNG)
+
 위와 같은 메소드에는 insert, update, delete가 있다. 
 
 CourseDAO 클래스안의 insert 메소드를 보면 다음과 각 필드 (year,semester,subjectCode,subject,classification,grade) 의 값들을 course객체로부터 가져와 넣어주고, 이 필드값을 DB 에 반영시키는 일을 한다.
@@ -204,12 +208,20 @@ CourseDAO 클래스안의 insert 메소드를 보면 다음과 각 필드 (year,
 
 
 이렇게 입력된 데이터가 올바르게 입력되었는지 확인시켜주는 검증 작업이 필요하다.
-![](https://github.com/BBoyun/homework2/blob/master/images/29.PNG)
-Controller 에 @Valid annotation 에 의해 form 데이터 안에 내용이 제대로 입력되었는지 알려주는 
-역할을 하고, 에러가 있다면 그 결과값을 BindingResult 객체의 result 에 넣어주게 된다.
-만약 에러가 있다면 ( if(result.hasErrors()) ) 다시 입력 창으로 돌아가고, 그렇지 않다면 DB에 입력을하고 입력이 완료된 창을 보여주는 메소드이다. 
 
-만약 form 데이터 안에 내용이 제대로 입력되지 않아서 다시 입력창으로 돌아갔을 때, 기존의 올바르게 입력했던 내용들도 전부 다 사라져 버리는 것을 방지하기 위해 Data Buffering 이라는 것을 사용한다. 
+![](https://github.com/BBoyun/homework2/blob/master/images/29.PNG)
+
+Controller 에 @Valid annotation 에 의해 form 데이터 안에 내용이 제대로 입력되었는지 알려주는 역할을 하고, 
+
+에러가 있다면 그 결과값을 BindingResult 객체의 result 에 넣어주게 된다.
+
+만약 에러가 있다면 ( if(result.hasErrors()) ) 다시 입력 창으로 돌아가고, 
+
+그렇지 않다면 DB에 입력을하고 입력이 완료된 창을 보여주는 메소드이다. 
+
+만약 form 데이터 안에 내용이 제대로 입력되지 않아서 다시 입력창으로 돌아갔을 때, 
+
+기존의 올바르게 입력했던 내용들도 전부 다 사라져 버리는 것을 방지하기 위해 Data Buffering 이라는 것을 사용한다. 
 
 ![](https://github.com/BBoyun/homework2/blob/master/images/32.PNG)
 ![](https://github.com/BBoyun/homework2/blob/master/images/33.PNG)
@@ -219,7 +231,9 @@ Data Buffering을 사용하기 위해서는 spring form을 사용해야 한다.
 <%@ taglib prefix="sf" uri="http://www.springframework.org/tags/form"%> 를 통해 라이브러리를 다운받아온다.
 
 위 사진 맨 아래줄을 보면 <sf:errors cssClass="error" path="year"></sf:errors></td>을 볼 수 있는데,
+
 이것은 에러가 났을 때 각각의 입력창 아래에 무엇이 잘못 되었는지를 알려주기위해 필요하다.
+
 그리고 path=“이름”을 통해 이름을 갖는 속성값으로 바인딩에 사용된다.
 
 이러한 과정들을 통해 Data Binding , Data Validation , Data Buffering 이 이루어 질 수 있다.
@@ -229,10 +243,14 @@ Data Buffering을 사용하기 위해서는 spring form을 사용해야 한다.
 **2.5 수강 신청 조회 메뉴를 눌렀을 때**
 
 ${pageContext.request.contextPath}/enrollmentSearch에 의해 Controller에 
-@RequestMapping(“enrolmentSearch”) 인 메소드가 동작하게 되는데 메소드는 다음과 같다.
+
+@RequestMapping(“enrollmentSearch”) 인 메소드가 동작하게 되는데 메소드는 다음과 같다.
 
 ![](https://github.com/BBoyun/homework2/blob/master/images/34.PNG)
-위 메소드에서는 courseService 객체의 getCurrent 메소드를 이용하여 가져온 Course데이터를 courses 리스트 안에 넣고 enrolmentSearch.jsp 페이지로 갈 때 model 에 넣어주어 보내는 기능을 한다.
+
+위 메소드에서는 courseService 객체의 getCurrent 메소드를 이용하여 가져온 Course데이터를 courses 리스트 안에 넣고 
+
+enrollmentSearch.jsp 페이지로 갈 때 model 에 넣어주어 보내는 기능을 한다.
 
 CourseService 클래스의 getCurrent 메소드에서는 CourseDAO 클래스의 getCourses() 메소드를 이용하는데
 이 메소드는 다음과 같다.
@@ -241,7 +259,8 @@ CourseService 클래스의 getCurrent 메소드에서는 CourseDAO 클래스의 
 
 getCurrent 메소드에서는 데이터베이스에 모든 내용을 가져와 리턴해주는 메소드이다.
 
-이런과정을 통해 가져온 데이터를 Controller에서 model 에 담고 enrolmentSearch.jsp로 가게 되면 
+이런과정을 통해 가져온 데이터를 Controller에서 model 에 담고 enrollmentSearch.jsp로 가게 되면 
+
 다음과 같은 결과 화면이 나오게 된다.
 
 ![](https://github.com/BBoyun/homework2/blob/master/images/14.PNG)
