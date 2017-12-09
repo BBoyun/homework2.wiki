@@ -63,7 +63,7 @@ Tomcat에 의해 서버가 작동하면 맨처음 "home.jsp" 파일이 실행되
 ![](https://github.com/BBoyun/homework2/blob/master/images/5.PNG)
 
 logout 버튼에 마우스를 갖다 대면 초록색으로 변한다.
-![](https://github.com/BBoyun/homework2/blob/master/images/6.PNG)
+![](https://github.com/BBoyun/homework2/blob/master/images/6.png)
 
 logout 버튼을 누르면 정상적으로 logout이 된다.
 ![](https://github.com/BBoyun/homework2/blob/master/images/18.PNG)
